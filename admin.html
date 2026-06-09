@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Ángel A. Colón Negrón</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="toast-wrap"></div>
+
+<!-- ============ LOGIN ============ -->
+<div id="login-screen">
+  <div class="login-bg-glow"></div>
+  <div class="login-card">
+    <div class="login-logo grad-text">&lt;/&gt;</div>
+    <h1>Panel de Administración</h1>
+    <p class="login-sub">Ángel A. Colón Negrón</p>
+    <form id="login-form">
+      <div class="field">
+        <label>Usuario</label>
+        <input id="login-user" type="text" autocomplete="username" placeholder="admin" />
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" />
+          <button type="button" id="toggle-pass" class="pass-eye">👁</button>
+        </div>
+      </div>
+      <div id="login-error" class="login-error" style="display:none"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px">
+        Entrar al panel →
+      </button>
+    </form>
+    <div class="login-hint">Demo: <b>admin</b> / <b>admin123</b></div>
+    <div id="login-attempts"></div>
+    <p class="login-sec-note">⚠️ Login demo — no usar credenciales reales en producción.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="admin-body" id="admin-app" style="display:none">
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="side-header">
+      <div class="side-brand">Ángel<b>.</b>admin</div>
+      <button class="side-close-btn" id="close-sidebar">✕</button>
+    </div>
+    <div class="side-profile">
+      <div class="side-avatar">A</div>
+      <div class="side-profile-info">
+        <div class="side-name">Ángel</div>
+        <div class="side-role">Administrador</div>
+      </div>
+      <span class="online-dot" title="En línea"></span>
+    </div>
+    <nav class="side-nav" id="side-nav">
+      <span class="side-section-label">Principal</span>
+      <button class="side-link active" data-view="dashboard"><span class="s-ico">📊</span><span>Dashboard</span></button>
+      <button class="side-link" data-view="requests"><span class="s-ico">📥</span><span>Solicitudes</span><span class="side-badge" id="badge-req"></span></button>
+      <button class="side-link" data-view="clients"><span class="s-ico">👥</span><span>Clientes</span></button>
+      <button class="side-link" data-view="calendar"><span class="s-ico">📅</span><span>Calendario</span></button>
+      <button class="side-link" data-view="tasks"><span class="s-ico">✅</span><span>Tareas</span><span class="side-badge" id="badge-tasks"></span></button>
+
+      <span class="side-section-label">Contenido</span>
+      <button class="side-link" data-view="reviews"><span class="s-ico">⭐</span><span>Reseñas</span><span class="side-badge" id="badge-rev"></span></button>
+      <button class="side-link" data-view="projects"><span class="s-ico">🗂️</span><span>Proyectos</span></button>
+      <button class="side-link" data-view="services"><span class="s-ico">🛠️</span><span>Servicios</span></button>
+      <button class="side-link" data-view="blog"><span class="s-ico">📝</span><span>Blog</span></button>
+
+      <span class="side-section-label">Finanzas</span>
+      <button class="side-link" data-view="finances"><span class="s-ico">💰</span><span>Cotizaciones</span></button>
+
+      <span class="side-section-label">Sistema</span>
+      <button class="side-link" data-view="files"><span class="s-ico">📁</span><span>Archivos</span></button>
+      <button class="side-link" data-view="activity"><span class="s-ico">🕐</span><span>Actividad</span></button>
+      <button class="side-link" data-view="customization"><span class="s-ico">🎨</span><span>Personalización</span></button>
+      <button class="side-link" data-view="seo"><span class="s-ico">🔍</span><span>SEO</span></button>
+      <button class="side-link" data-view="settings"><span class="s-ico">⚙️</span><span>Configuración</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="side-link" id="view-site"><span class="s-ico">🌐</span><span>Ver sitio</span></button>
+      <button class="side-link side-danger" id="logout"><span class="s-ico">🚪</span><span>Cerrar sesión</span></button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div id="admin-main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="tb-left">
+        <button class="icon-btn" id="open-sidebar" title="Menú">☰</button>
+        <h2 id="view-title">Dashboard</h2>
+      </div>
+      <div class="tb-center">
+        <div class="search-wrap" id="search-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="global-search" placeholder="Buscar en el panel..." autocomplete="off" />
+          <div class="search-results" id="search-results" style="display:none"></div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="icon-btn" id="admin-theme" title="Cambiar tema">🌙</button>
+        <!-- Notificaciones -->
+        <div class="notif-wrap">
+          <button class="icon-btn notif-btn" id="notif-btn" title="Notificaciones">
+            🔔<span class="notif-count" id="notif-count" style="display:none">0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown" style="display:none">
+            <div class="notif-hd">
+              <span>Notificaciones</span>
+              <div style="display:flex;gap:6px">
+                <button class="notif-act-btn" id="mark-read-btn">Marcar leídas</button>
+                <button class="notif-act-btn" id="clear-notifs-btn">Limpiar</button>
+              </div>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+          </div>
+        </div>
+        <!-- Perfil -->
+        <div class="profile-wrap">
+          <button class="topbar-avatar" id="profile-btn" title="Perfil">A</button>
+          <div class="profile-dropdown" id="profile-dropdown" style="display:none">
+            <div class="profile-info">
+              <div class="profile-av">A</div>
+              <div>
+                <div class="profile-name">Ángel A. Colón</div>
+                <div class="profile-role">Administrador</div>
+              </div>
+            </div>
+            <div class="profile-sep"></div>
+            <button class="profile-item" data-view="settings">⚙️ Configuración</button>
+            <button class="profile-item" data-view="activity">🕐 Actividad</button>
+            <button class="profile-item" id="profile-logout">🚪 Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEWS -->
+    <div class="admin-content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="quick-actions" id="quick-actions"></div>
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="chart-row">
+          <div class="chart-box"><h3>Solicitudes por estado</h3><canvas id="chart-requests"></canvas></div>
+          <div class="chart-box"><h3>Reseñas por estado</h3><canvas id="chart-reviews"></canvas></div>
+          <div class="chart-box chart-wide"><h3>Servicios más solicitados</h3><canvas id="chart-services" style="max-height:220px"></canvas></div>
+          <div class="chart-box"><h3>Ingresos estimados</h3><canvas id="chart-income"></canvas></div>
+        </div>
+        <div class="dash-row">
+          <div class="panel-card dash-recent">
+            <h3>Solicitudes recientes</h3>
+            <div class="table-wrap"><table id="table-recent-req"></table></div>
+          </div>
+          <div class="panel-card dash-activity-card">
+            <h3>Actividad reciente</h3>
+            <div id="dash-activity"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLICITUDES -->
+      <section class="view" id="view-requests">
+        <div class="panel-card">
+          <h3>Gestión de solicitudes <button class="btn btn-primary btn-sm" id="add-request-btn">+ Nueva</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="req-search" placeholder="Buscar solicitud..." class="filter-input" />
+            <select id="req-f-status" class="filter-select">
+              <option value="">Todos los estados</option>
+              <option value="pending">Pendiente</option>
+              <option value="process">En proceso</option>
+              <option value="done">Completado</option>
+              <option value="cancelled">Cancelado</option>
+            </select>
+            <select id="req-f-priority" class="filter-select">
+              <option value="">Todas las prioridades</option>
+              <option value="low">Baja</option>
+              <option value="normal">Normal</option>
+              <option value="high">Alta</option>
+              <option value="urgent">Urgente</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table id="table-requests"></table></div>
+        </div>
+      </section>
+
+      <!-- CLIENTES (CRM) -->
+      <section class="view" id="view-clients">
+        <div class="panel-card">
+          <h3>Clientes / CRM <button class="btn btn-primary btn-sm" id="add-client-btn">+ Nuevo cliente</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="client-search" placeholder="Buscar cliente..." class="filter-input" />
+            <select id="client-f-status" class="filter-select">
+              <option value="">Todos</option>
+              <option value="new">Nuevo</option>
+              <option value="active">Activo</option>
+              <option value="frequent">Frecuente</option>
+              <option value="inactive">Inactivo</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table id="table-clients"></table></div>
+        </div>
+      </section>
+
+      <!-- CALENDARIO -->
+      <section class="view" id="view-calendar">
+        <div class="cal-layout">
+          <div class="panel-card cal-main">
+            <div class="cal-hd">
+              <button class="icon-btn" id="cal-prev">‹</button>
+              <h3 id="cal-title"></h3>
+              <button class="icon-btn" id="cal-next">›</button>
+              <button class="btn btn-primary btn-sm" id="add-event-btn">+ Evento</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span>
+              <span>Jue</span><span>Vie</span><span>Sáb</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <div class="panel-card cal-side">
+            <h3>Eventos del día <span id="cal-selected-day" class="muted" style="font-size:.85rem;font-weight:400"></span></h3>
+            <div id="day-events"><p class="empty">Selecciona un día</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAREAS -->
+      <section class="view" id="view-tasks">
+        <div class="panel-card">
+          <h3>Gestión de tareas <button class="btn btn-primary btn-sm" id="add-task-btn">+ Nueva tarea</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="task-search" placeholder="Buscar tarea..." class="filter-input" />
+            <select id="task-f-status" class="filter-select">
+              <option value="">Todos</option>
+              <option value="pending">Pendientes</option>
+              <option value="done">Completadas</option>
+            </select>
+            <select id="task-f-priority" class="filter-select">
+              <option value="">Todas las prioridades</option>
+              <option value="low">Baja</option>
+              <option value="medium">Media</option>
+              <option value="high">Alta</option>
+              <option value="urgent">Urgente</option>
+            </select>
+            <select id="task-f-cat" class="filter-select">
+              <option value="">Todas las categorías</option>
+              <option value="programming">Programación</option>
+              <option value="repair">Reparación</option>
+              <option value="client">Cliente</option>
+              <option value="school">Escuela</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+          <div class="tasks-grid" id="tasks-grid"></div>
+        </div>
+      </section>
+
+      <!-- FINANZAS / COTIZACIONES -->
+      <section class="view" id="view-finances">
+        <div class="fin-stats" id="fin-stats"></div>
+        <div class="panel-card" style="margin-bottom:20px">
+          <h3>Ingresos estimados por mes</h3>
+          <canvas id="chart-income-main" style="max-height:260px"></canvas>
+        </div>
+        <div class="panel-card">
+          <h3>Cotizaciones <button class="btn btn-primary btn-sm" id="add-quote-btn">+ Nueva cotización</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="quote-search" placeholder="Buscar cotización..." class="filter-input" />
+            <select id="quote-f-status" class="filter-select">
+              <option value="">Todos los estados</option>
+              <option value="draft">Borrador</option>
+              <option value="sent">Enviada</option>
+              <option value="approved">Aprobada</option>
+              <option value="rejected">Rechazada</option>
+              <option value="paid">Pagada</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table id="table-quotes"></table></div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section class="view" id="view-blog">
+        <div class="panel-card">
+          <h3>Blog / Publicaciones <button class="btn btn-primary btn-sm" id="add-post-btn">+ Nueva publicación</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="blog-search" placeholder="Buscar publicación..." class="filter-input" />
+            <select id="blog-f-status" class="filter-select">
+              <option value="">Todos</option>
+              <option value="draft">Borrador</option>
+              <option value="published">Publicado</option>
+              <option value="hidden">Oculto</option>
+            </select>
+            <select id="blog-f-cat" class="filter-select">
+              <option value="">Todas las categorías</option>
+              <option value="tech">Tecnología</option>
+              <option value="repair">Reparación</option>
+              <option value="programming">Programación</option>
+              <option value="tips">Consejos</option>
+              <option value="projects">Proyectos</option>
+              <option value="news">Noticias</option>
+            </select>
+          </div>
+          <div class="blog-grid" id="blog-grid"></div>
+        </div>
+      </section>
+
+      <!-- ARCHIVOS -->
+      <section class="view" id="view-files">
+        <div class="panel-card">
+          <h3>
+            Gestor de archivos
+            <label class="btn btn-primary btn-sm" style="cursor:pointer">
+              + Subir archivo
+              <input type="file" id="file-input" style="display:none" multiple />
+            </label>
+          </h3>
+          <div class="filter-bar">
+            <input type="text" id="file-search" placeholder="Buscar archivo..." class="filter-input" />
+            <select id="file-f-cat" class="filter-select">
+              <option value="">Todas las categorías</option>
+              <option value="project">Proyecto</option>
+              <option value="client">Cliente</option>
+              <option value="evidence">Evidencia</option>
+              <option value="logo">Logo</option>
+              <option value="document">Documento</option>
+            </select>
+          </div>
+          <div class="files-grid" id="files-grid"></div>
+        </div>
+      </section>
+
+      <!-- ACTIVIDAD -->
+      <section class="view" id="view-activity">
+        <div class="panel-card">
+          <h3>Registro de actividad <button class="btn btn-ghost btn-sm" id="clear-activity-btn">🗑 Limpiar</button></h3>
+          <div id="activity-list"></div>
+        </div>
+      </section>
+
+      <!-- RESEÑAS -->
+      <section class="view" id="view-reviews">
+        <div class="panel-card">
+          <h3>Gestión de reseñas <small class="muted" style="font-weight:400;font-size:.8rem">Solo las aprobadas aparecen en el sitio</small></h3>
+          <div class="filter-bar">
+            <input type="text" id="rev-search" placeholder="Buscar reseña..." class="filter-input" />
+            <select id="rev-f-status" class="filter-select">
+              <option value="">Todos los estados</option>
+              <option value="pending">Pendiente</option>
+              <option value="approved">Aprobada</option>
+              <option value="rejected">Rechazada</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table id="table-reviews"></table></div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section class="view" id="view-projects">
+        <div class="panel-card">
+          <h3>Gestión de proyectos <button class="btn btn-primary btn-sm" id="add-project">+ Agregar</button></h3>
+          <div class="filter-bar">
+            <input type="text" id="proj-search" placeholder="Buscar proyecto..." class="filter-input" />
+            <select id="proj-f-status" class="filter-select">
+              <option value="">Todos</option>
+              <option value="published">Publicado</option>
+              <option value="draft">Borrador</option>
+              <option value="maintenance">Mantenimiento</option>
+              <option value="hidden">Oculto</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table id="table-projects"></table></div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section class="view" id="view-services">
+        <div class="panel-card">
+          <h3>Gestión de servicios <button class="btn btn-primary btn-sm" id="add-service">+ Agregar</button></h3>
+          <div class="table-wrap"><table id="table-services"></table></div>
+        </div>
+      </section>
+
+      <!-- PERSONALIZACIÓN -->
+      <section class="view" id="view-customization">
+        <div class="cust-layout">
+          <div class="cust-forms">
+            <div class="panel-card">
+              <h3>Hero</h3>
+              <div class="form-grid">
+                <div class="field full"><label>Texto Hero — Español</label><textarea id="pg-hero-es" rows="3"></textarea></div>
+                <div class="field full"><label>Hero text — English</label><textarea id="pg-hero-en" rows="3"></textarea></div>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Sobre mí</h3>
+              <div class="form-grid">
+                <div class="field full"><label>Sobre mí — Español</label><textarea id="pg-about-es" rows="4"></textarea></div>
+                <div class="field full"><label>About me — English</label><textarea id="pg-about-en" rows="4"></textarea></div>
+                <div class="field"><label>Años de experiencia</label><input id="pg-years" type="number" step="0.1" /></div>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Apariencia</h3>
+              <div class="form-grid">
+                <div class="field"><label>Color principal</label><input id="pg-color" type="color" /></div>
+                <div class="field"><label>Tema predeterminado</label>
+                  <select id="pg-theme"><option value="dark">Oscuro</option><option value="light">Claro</option></select>
+                </div>
+                <div class="field"><label>Idioma predeterminado</label>
+                  <select id="pg-lang"><option value="es">Español</option><option value="en">English</option></select>
+                </div>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Texto de contacto</h3>
+              <div class="form-grid">
+                <div class="field full"><label>Contacto — Español</label><textarea id="pg-contact-es" rows="2"></textarea></div>
+                <div class="field full"><label>Contact — English</label><textarea id="pg-contact-en" rows="2"></textarea></div>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Visibilidad de secciones</h3>
+              <div class="toggle-line"><span>Mostrar Proyectos</span><label class="switch"><input type="checkbox" id="vis-projects" /><span class="slider"></span></label></div>
+              <div class="toggle-line"><span>Mostrar Servicios</span><label class="switch"><input type="checkbox" id="vis-services" /><span class="slider"></span></label></div>
+              <div class="toggle-line"><span>Mostrar Reseñas</span><label class="switch"><input type="checkbox" id="vis-reviews" /><span class="slider"></span></label></div>
+              <div class="toggle-line"><span>Mostrar Contacto</span><label class="switch"><input type="checkbox" id="vis-contact" /><span class="slider"></span></label></div>
+            </div>
+            <button class="btn btn-primary" id="save-page" style="width:100%;justify-content:center">Guardar cambios</button>
+          </div>
+          <div class="cust-preview">
+            <div class="panel-card" style="position:sticky;top:86px">
+              <h3>Vista previa</h3>
+              <div class="prev-tabs">
+                <button class="prev-tab active" data-device="desktop">🖥 Desktop</button>
+                <button class="prev-tab" data-device="tablet">📱 Tablet</button>
+                <button class="prev-tab" data-device="mobile">📲 Mobile</button>
+              </div>
+              <div class="prev-frame" id="prev-frame">
+                <div class="prev-card" id="prev-card">
+                  <div class="prev-nav">
+                    <span class="prev-brand">Ángel<b>.</b>dev</span>
+                    <div class="prev-navlinks"><span>Sobre mí</span><span>Proyectos</span><span>Contacto</span></div>
+                  </div>
+                  <div class="prev-hero">
+                    <div class="prev-badge">● Programador &amp; Técnico</div>
+                    <div class="prev-name">Ángel A. <span id="prev-name-grad">Colón Negrón</span></div>
+                    <div id="prev-hero-text" class="prev-desc">Desarrollador web...</div>
+                    <div class="prev-btns">
+                      <span class="prev-btn-p" id="prev-btn-p">Solicitar</span>
+                      <span class="prev-btn-g">Ver proyectos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="update-preview" style="width:100%;justify-content:center;margin-top:10px">↺ Actualizar vista previa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEO -->
+      <section class="view" id="view-seo">
+        <div class="cust-layout">
+          <div class="cust-forms">
+            <div class="panel-card">
+              <h3>Metadatos SEO</h3>
+              <div class="form-grid">
+                <div class="field full"><label>Título SEO</label><input id="seo-title" type="text" placeholder="Ángel A. Colón — Programador & Técnico" /></div>
+                <div class="field full"><label>Descripción SEO</label><textarea id="seo-desc" rows="3" placeholder="Portafolio profesional..."></textarea></div>
+                <div class="field full"><label>Palabras clave</label><input id="seo-keywords" type="text" placeholder="programador, técnico, Puerto Rico" /></div>
+                <div class="field"><label>Autor</label><input id="seo-author" type="text" placeholder="Ángel A. Colón Negrón" /></div>
+                <div class="field"><label>URL canónica</label><input id="seo-url" type="url" placeholder="https://..." /></div>
+                <div class="field full"><label>Imagen para compartir (URL)</label><input id="seo-image" type="url" placeholder="https://..." /></div>
+              </div>
+              <button class="btn btn-primary" id="save-seo" style="margin-top:16px">Guardar SEO</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel-card">
+              <h3>Vista previa Google</h3>
+              <div class="seo-google-prev">
+                <div class="seo-g-url">🌐 angelcolon.dev</div>
+                <div class="seo-g-title" id="seo-g-title">Título del sitio</div>
+                <div class="seo-g-desc" id="seo-g-desc">Descripción del sitio en los resultados de búsqueda...</div>
+              </div>
+            </div>
+            <div class="panel-card" style="margin-top:16px">
+              <h3>Vista previa redes sociales</h3>
+              <div class="seo-social-prev">
+                <div class="seo-s-img">🖼️ Imagen destacada</div>
+                <div class="seo-s-body">
+                  <div class="seo-s-site">angelcolon.dev</div>
+                  <div class="seo-s-title" id="seo-s-title">Título del sitio</div>
+                  <div class="seo-s-desc" id="seo-s-desc">Descripción del sitio...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIGURACIÓN -->
+      <section class="view" id="view-settings">
+        <div class="settings-layout">
+          <div>
+            <div class="panel-card">
+              <h3>Información general</h3>
+              <div class="form-grid">
+                <div class="field"><label>Nombre del portafolio</label><input id="set-name" type="text" /></div>
+                <div class="field"><label>Correo de contacto</label><input id="set-email" type="email" /></div>
+                <div class="field"><label>Teléfono</label><input id="set-phone" type="text" /></div>
+                <div class="field"><label>WhatsApp (solo números)</label><input id="set-wa" type="text" /></div>
+                <div class="field"><label>GitHub</label><input id="set-github" type="url" /></div>
+                <div class="field"><label>LinkedIn</label><input id="set-linkedin" type="url" /></div>
+                <div class="field"><label>Facebook</label><input id="set-facebook" type="url" /></div>
+                <div class="field"><label>Instagram</label><input id="set-instagram" type="url" /></div>
+              </div>
+              <button class="btn btn-primary" id="save-settings" style="margin-top:16px">Guardar configuración</button>
+            </div>
+            <div class="panel-card">
+              <h3>Modo mantenimiento</h3>
+              <div class="toggle-line">
+                <span>Activar modo mantenimiento</span>
+                <label class="switch"><input id="set-maint" type="checkbox" /><span class="slider"></span></label>
+              </div>
+              <div id="maint-options" style="display:none;margin-top:12px">
+                <div class="form-grid">
+                  <div class="field full"><label>Mensaje personalizado</label><textarea id="set-maint-msg" rows="2"></textarea></div>
+                  <div class="field"><label>Fecha estimada de regreso</label><input id="set-maint-date" type="date" /></div>
+                </div>
+                <div class="toggle-line"><span>Mostrar botón WhatsApp</span><label class="switch"><input type="checkbox" id="set-maint-wa" /><span class="slider"></span></label></div>
+                <div class="toggle-line"><span>Mostrar correo</span><label class="switch"><input type="checkbox" id="set-maint-email" /><span class="slider"></span></label></div>
+                <div class="maint-preview" id="maint-preview">
+                  <div style="font-size:2rem">🛠️</div>
+                  <div class="maint-prev-title" id="maint-prev-title">Sitio en mantenimiento</div>
+                  <div class="maint-prev-date" id="maint-prev-date"></div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="save-maint" style="margin-top:14px">Guardar mantenimiento</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel-card">
+              <h3>Seguridad</h3>
+              <div class="security-info">
+                <div class="sec-row"><span class="sec-lbl">Último acceso</span><span id="sec-last" class="sec-val">—</span></div>
+                <div class="sec-row"><span class="sec-lbl">Intentos fallidos</span><span id="sec-fails" class="sec-val">0</span></div>
+                <div class="sec-row"><span class="sec-lbl">Auto-logout</span><span class="sec-val">30 min de inactividad</span></div>
+              </div>
+              <div class="form-grid" style="margin-top:14px">
+                <div class="field"><label>Cambiar usuario demo</label><input id="sec-user" type="text" /></div>
+                <div class="field"><label>Cambiar contraseña demo</label><input id="sec-pass" type="password" placeholder="••••••••" /></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="save-security" style="margin-top:12px">Guardar credenciales demo</button>
+              <p class="sec-note">⚠️ Login demo — no usar credenciales reales en producción.</p>
+            </div>
+            <div class="panel-card">
+              <h3>Datos y exportación</h3>
+              <div class="row-actions" style="flex-wrap:wrap;gap:8px">
+                <button class="btn btn-ghost btn-sm" id="export-data">⬇ JSON completo</button>
+                <button class="btn btn-ghost btn-sm" id="import-data">⬆ Importar JSON</button>
+                <button class="btn btn-ghost btn-sm" id="export-req-csv">📄 CSV Solicitudes</button>
+                <button class="btn btn-ghost btn-sm" id="export-cli-csv">📄 CSV Clientes</button>
+                <button class="btn btn-ghost btn-sm" id="export-quot-csv">📄 CSV Cotizaciones</button>
+                <button class="btn btn-ghost btn-sm" id="export-rev-csv">📄 CSV Reseñas</button>
+                <button class="btn btn-ghost btn-sm" id="print-report">🖨 Reporte mensual</button>
+                <button class="btn btn-ghost btn-sm" style="border-color:rgba(248,113,113,.4);color:#f87171" id="reset-data">♻ Restaurar demo</button>
+              </div>
+              <input type="file" id="import-file" accept="application/json" style="display:none" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-body -->
+
+<!-- MODAL GENÉRICO -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="js/translations.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

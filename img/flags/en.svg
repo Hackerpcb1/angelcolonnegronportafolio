@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480' viewBox='0 0 60 30'>
+  <rect width='60' height='30' fill='#012169'/>
+  <g stroke='#fff' stroke-width='2'>
+    <path d='M0 0 L60 30 M60 0 L0 30' />
+  </g>
+  <g stroke='#C8102E' stroke-width='1.2'>
+    <path d='M0 0 L60 30 M60 0 L0 30' />
+  </g>
+</svg>

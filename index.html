@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ángel A. Colón Negrón — Programador & Técnico de Computadoras</title>
+  <meta name="description" content="Portafolio profesional de Ángel A. Colón Negrón. Desarrollo web, sistemas administrativos y reparación de computadoras en Puerto Rico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll -->
+  <div id="scroll-progress"></div>
+
+  <!-- Notificaciones -->
+  <div id="toast-wrap"></div>
+
+  <!-- Pantalla de mantenimiento (se activa desde el panel admin) -->
+  <div id="maintenance">
+    <div>
+      <div class="m-ico">🛠️</div>
+      <h1 class="section-title" data-i18n="maintenance">Sitio en mantenimiento. Vuelve pronto.</h1>
+    </div>
+  </div>
+
+  <!-- ============ POPUP DE IDIOMA ============ -->
+  <div class="overlay" id="lang-popup">
+    <div class="lang-box">
+      <div class="logo grad-text">&lt;/&gt;</div>
+      <h2 data-i18n="lang_title">Selecciona tu idioma</h2>
+      <p class="sub" data-i18n="lang_subtitle">Choose your language</p>
+      <div class="lang-opts">
+        <button type="button" class="lang-opt" data-set-lang="es"><img src="img/flags/pr.svg" alt="PR" onerror="this.style.display='none'"> 🇵🇷 Español (PR)</button>
+        <button type="button" class="lang-opt" data-set-lang="en"><img src="img/flags/us.svg" alt="US" onerror="this.style.display='none'"> 🇺🇸 English (US)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar">
+    <canvas id="code-rain" aria-hidden="true"></canvas>
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">Ángel<b>.</b>dev</a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" data-i18n="nav_about">Sobre mí</a>
+        <a href="#experience" data-i18n="nav_experience">Experiencia</a>
+        <a href="#skills" data-i18n="nav_skills">Habilidades</a>
+        <a href="#services" data-i18n="nav_services">Servicios</a>
+        <a href="#projects" data-i18n="nav_projects">Proyectos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="lang-toggle" title="ES / EN">🌐</button>
+        <button class="icon-btn" id="theme-toggle" title="Tema">🌙</button>
+        <a href="#request" class="btn btn-primary desktop-only" data-i18n="nav_request">Solicitar servicio</a>
+        <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL (hamburguesa): enlaces adicionales y acciones -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-inner">
+      <button class="mobile-close" id="mobile-close" aria-label="Cerrar">×</button>
+
+      <div class="mobile-section">
+        <h4>Navegación</h4>
+        <nav class="mobile-links">
+          <a href="#about" data-i18n="nav_about">Sobre mí</a>
+          <a href="#experience" data-i18n="nav_experience">Experiencia</a>
+          <a href="#skills" data-i18n="nav_skills">Habilidades</a>
+          <a href="#services" data-i18n="nav_services">Servicios</a>
+          <a href="#projects" data-i18n="nav_projects">Proyectos</a>
+          <a href="#reviews" data-i18n="nav_reviews">Reseñas</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="mobile-section">
+        <h4>Acciones</h4>
+        <nav class="mobile-actions-links">
+          <a href="#request" class="btn btn-primary" data-i18n="nav_request">Solicitar servicio</a>
+          <a href="#projects" class="btn btn-ghost" data-i18n="hero_cta_projects">Ver proyectos</a>
+        </nav>
+      </div>
+
+      <div class="mobile-section">
+        <h4>Idioma</h4>
+        <div class="mobile-actions">
+          <button type="button" class="lang-opt" data-set-lang="es"><img src="img/flags/pr.svg" alt="PR" onerror="this.style.display='none'"> 🇵🇷 Español (PR)</button>
+          <button type="button" class="lang-opt" data-set-lang="en"><img src="img/flags/us.svg" alt="US" onerror="this.style.display='none'"> 🇺🇸 English (US)</button>
+        </div>
+      </div>
+
+      <div class="mobile-section">
+        <h4>Contacto</h4>
+        <nav class="mobile-contact">
+          <a href="#contact" data-i18n="nav_contact">Contacto</a>
+          <a href="mailto:example@example.com">Email</a>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge"><span class="dot"></span> <span data-i18n="hero_role">Programador & Técnico</span></span>
+          <h1>Ángel A. <span class="grad-text">Colón Negrón</span></h1>
+          <p class="hero-role" data-i18n="hero_role">Programador & Técnico de Computadoras</p>
+          <div class="type-wrap"><span class="type-text" id="typed"></span><span class="type-cursor">▌</span></div>
+          <p class="lead" id="hero-desc" data-i18n="hero_desc"></p>
+          <div class="hero-cta">
+            <a href="#request" class="btn btn-primary" data-i18n="hero_cta_request">Solicitar servicio</a>
+            <a href="#projects" class="btn btn-ghost" data-i18n="hero_cta_projects">Ver proyectos</a>
+            <a href="#experience" class="btn btn-ghost" data-i18n="hero_cta_exp">Ver experiencia</a>
+          </div>
+        </div>
+        <!-- Signature: ventana tipo terminal -->
+        <div style="display:flex;flex-direction:column;gap:18px;align-items:center"> 
+          <img src="img/photo-hero.svg" alt="Foto de Ángel" class="hero-photo" />
+        </div>
+        <div class="terminal reveal">
+          <div class="term-bar"><i></i><i></i><i></i><span>angel@dev: ~/perfil</span></div>
+          <div class="term-body">
+<div class="ln"><span class="tk-key">const</span> <span class="tk-fn">angel</span> = {</div>
+<div class="ln">  rol: <span class="tk-str">"Programador & Técnico"</span>,</div>
+<div class="ln">  experiencia: <span class="tk-str">"3.5 años"</span>,</div>
+<div class="ln">  stack: [<span class="tk-str">"HTML"</span>, <span class="tk-str">"CSS"</span>, <span class="tk-str">"JS"</span>],</div>
+<div class="ln">  ubicacion: <span class="tk-str">"Puerto Rico"</span>,</div>
+<div class="ln">  <span class="tk-com">// disponible para proyectos</span></div>
+<div class="ln">  estado: <span class="tk-str">"online"</span></div>
+<div class="ln">};</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <span class="eyebrow" data-i18n="about_eyebrow">// sobre mí</span>
+            <h2 class="section-title" data-i18n="about_title">Quién soy</h2>
+            <p id="about-p1" data-i18n="about_p1"></p>
+            <p data-i18n="about_p2"></p>
+            <p data-i18n="about_p3"></p>
+          </div>
+          <div class="about-card reveal d1">
+            <img src="img/photo-about.svg" alt="Foto de Ángel" class="about-photo" style="grid-column:1/-1;margin-bottom:14px" />
+            <div class="mini-stat"><b class="count" data-target="3.5" data-dec="1">0</b><span data-i18n="stat_years">Años de experiencia</span></div>
+            <div class="mini-stat"><b class="count" data-target="7">0</b><span data-i18n="stat_projects">Proyectos realizados</span></div>
+            <div class="mini-stat"><b class="count" data-target="12">0</b><span data-i18n="stat_tech">Tecnologías</span></div>
+            <div class="mini-stat"><b class="count" data-target="100" data-suffix="%">0</b><span>Compromiso</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="exp_eyebrow">// trayectoria</span>
+          <h2 class="section-title" data-i18n="exp_title">Experiencia</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <div class="exp-head"><span class="ico">💻</span><h3 data-i18n="exp_dev_title">Como Programador</h3></div>
+            <p data-i18n="exp_dev_desc"></p>
+            <div class="tag-row">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              <span class="tag">Responsive</span><span class="tag">Dashboards</span><span class="tag">Formularios</span>
+              <span class="tag">GitHub</span><span class="tag">Vercel</span>
+            </div>
+          </div>
+          <div class="card reveal d1">
+            <div class="exp-head"><span class="ico">🔧</span><h3 data-i18n="exp_tech_title">Como Técnico</h3></div>
+            <p data-i18n="exp_tech_desc"></p>
+            <div class="tag-row">
+              <span class="tag">Diagnóstico</span><span class="tag">Reparación</span><span class="tag">Optimización</span>
+              <span class="tag">Instalación</span><span class="tag">Soporte</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div style="margin-top:54px" class="reveal">
+          <span class="eyebrow" data-i18n="timeline_eyebrow">// línea de tiempo</span>
+          <h2 class="section-title" data-i18n="timeline_title" style="margin-bottom:30px">Mi crecimiento</h2>
+          <div class="timeline">
+            <div class="tl-item"><span class="when">2022</span><h4 data-i18n="tl_1_t"></h4><p class="muted" data-i18n="tl_1_d"></p></div>
+            <div class="tl-item"><span class="when">2023</span><h4 data-i18n="tl_2_t"></h4><p class="muted" data-i18n="tl_2_d"></p></div>
+            <div class="tl-item"><span class="when">2024</span><h4 data-i18n="tl_3_t"></h4><p class="muted" data-i18n="tl_3_d"></p></div>
+            <div class="tl-item"><span class="when">2025</span><h4 data-i18n="tl_4_t"></h4><p class="muted" data-i18n="tl_4_d"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="skills_eyebrow">// stack</span>
+          <h2 class="section-title" data-i18n="skills_title">Habilidades</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="reveal" id="skills-col-a"></div>
+          <div class="reveal d1" id="skills-col-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="services_eyebrow">// lo que hago</span>
+          <h2 class="section-title" data-i18n="services_title">Servicios</h2>
+        </div>
+        <div class="grid grid-3" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESO ============ -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="process_eyebrow">// cómo trabajo</span>
+          <h2 class="section-title" data-i18n="process_title">Proceso de trabajo</h2>
+        </div>
+        <div class="grid grid-4" id="process-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ TRABAJAR CONMIGO ============ -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="why_eyebrow">// ventajas</span>
+          <h2 class="section-title" data-i18n="why_title">Por qué trabajar conmigo</h2>
+        </div>
+        <div class="grid grid-3" id="why-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOGROS / ESTADÍSTICAS ============ -->
+    <section id="stats" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="stats_eyebrow">// logros</span>
+          <h2 class="section-title" data-i18n="stats_title">En números</h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="card reveal" style="text-align:center"><b class="count grad-text" data-target="3.5" data-dec="1" style="font-family:var(--font-display);font-size:2.6rem">0</b><p data-i18n="stat_years" style="margin-top:8px"></p></div>
+          <div class="card reveal d1" style="text-align:center"><b class="count grad-text" data-target="7" style="font-family:var(--font-display);font-size:2.6rem">0</b><p data-i18n="stat_projects" style="margin-top:8px"></p></div>
+          <div class="card reveal d2" style="text-align:center"><b class="count grad-text" data-target="40" data-suffix="+" style="font-family:var(--font-display);font-size:2.6rem">0</b><p data-i18n="stat_services" style="margin-top:8px"></p></div>
+          <div class="card reveal d3" style="text-align:center"><b class="count grad-text" data-target="12" style="font-family:var(--font-display);font-size:2.6rem">0</b><p data-i18n="stat_tech" style="margin-top:8px"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="projects_eyebrow">// portafolio</span>
+          <h2 class="section-title" data-i18n="projects_title">Proyectos realizados</h2>
+        </div>
+        <div class="filters reveal" id="project-filters">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button class="filter-btn" data-filter="school" data-i18n="filter_school">Páginas escolares</button>
+          <button class="filter-btn" data-filter="system" data-i18n="filter_system">Sistemas</button>
+          <button class="filter-btn" data-filter="event" data-i18n="filter_event">Eventos</button>
+          <button class="filter-btn" data-filter="service" data-i18n="filter_service">Servicios</button>
+          <button class="filter-btn" data-filter="inst" data-i18n="filter_inst">Institucionales</button>
+        </div>
+        <div class="grid grid-3" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SOLICITAR SERVICIO ============ -->
+    <section id="request" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="req_eyebrow">// empecemos</span>
+          <h2 class="section-title" data-i18n="req_title">Solicitar servicio</h2>
+          <p class="muted" data-i18n="req_subtitle"></p>
+        </div>
+        <div class="form-card reveal">
+          <form id="request-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label data-i18n="f_name">Nombre completo</label><input name="name" type="text" /><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_email">Correo electrónico</label><input name="email" type="email" /><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_phone">Número de teléfono</label><input name="phone" type="tel" /><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_service">Tipo de servicio</label><select name="service" id="req-service"></select><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_budget">Presupuesto aproximado</label><input name="budget" type="text" placeholder="$" /><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_urgency">Urgencia</label>
+                <select name="urgency">
+                  <option value="low" data-i18n="urg_low">Baja</option>
+                  <option value="med" data-i18n="urg_med">Media</option>
+                  <option value="high" data-i18n="urg_high">Alta</option>
+                </select><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_contact">Método preferido de contacto</label>
+                <select name="contact">
+                  <option value="email" data-i18n="contact_email">Correo</option>
+                  <option value="phone" data-i18n="contact_phone">Teléfono</option>
+                  <option value="whatsapp" data-i18n="contact_wa">WhatsApp</option>
+                </select><span class="err"></span></div>
+              <div class="field"><label data-i18n="f_date">Fecha deseada</label><input name="wantedDate" type="date" /><span class="err"></span></div>
+              <div class="field full"><label data-i18n="f_desc">Descripción del problema o proyecto</label><textarea name="desc"></textarea><span class="err"></span></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:18px" data-i18n="req_send">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEÑAS ============ -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="rev_eyebrow">// opiniones</span>
+          <h2 class="section-title" data-i18n="rev_title">Reseñas</h2>
+        </div>
+        <div class="grid grid-3" id="reviews-grid" style="margin-bottom:40px"></div>
+
+        <div class="form-card reveal" style="max-width:640px;margin:0 auto">
+          <h3 style="font-family:var(--font-display);margin-bottom:18px" data-i18n="rev_form_title">Deja tu reseña</h3>
+          <form id="review-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label data-i18n="f_name">Nombre</label><input name="name" type="text" /><span class="err"></span></div>
+              <div class="field"><label data-i18n="rev_service">Servicio recibido</label><input name="service" type="text" /><span class="err"></span></div>
+              <div class="field full">
+                <label data-i18n="rev_rating">Calificación</label>
+                <div class="stars" id="star-input">
+                  <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+                  <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+                </div>
+                <input type="hidden" name="rating" value="5" />
+              </div>
+              <div class="field full"><label data-i18n="rev_comment">Comentario</label><textarea name="comment"></textarea><span class="err"></span></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px" data-i18n="rev_send">Enviar reseña</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section">
+      <div class="container" style="max-width:820px">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="faq_eyebrow">// dudas</span>
+          <h2 class="section-title" data-i18n="faq_title">Preguntas frecuentes</h2>
+        </div>
+        <div id="faq-list" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="contact_eyebrow">// hablemos</span>
+          <h2 class="section-title" data-i18n="contact_title">Contacto</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p id="contact-msg" data-i18n="contact_msg"></p>
+            <div class="contact-line"><span class="ci">✉️</span><span id="ct-email" class="muted"></span></div>
+            <div class="contact-line"><span class="ci">📞</span><span id="ct-phone" class="muted"></span></div>
+            <div class="contact-line"><span class="ci">📍</span><span class="muted">Puerto Rico</span></div>
+            <div class="social-row" id="social-row"></div>
+          </div>
+          <div class="form-card reveal d1">
+            <form id="contact-form" novalidate>
+              <div class="field" style="margin-bottom:14px"><label data-i18n="c_name">Tu nombre</label><input name="name" type="text" /><span class="err"></span></div>
+              <div class="field" style="margin-bottom:14px"><label data-i18n="c_email">Tu correo</label><input name="email" type="email" /><span class="err"></span></div>
+              <div class="field" style="margin-bottom:14px"><label data-i18n="c_message">Tu mensaje</label><textarea name="message"></textarea><span class="err"></span></div>
+              <button type="submit" class="btn btn-primary" data-i18n="c_send">Enviar mensaje</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="brand" style="font-size:1.3rem">Ángel<b>.</b>dev</a>
+          <p class="muted" style="margin-top:10px;max-width:300px" data-i18n="footer_tagline"></p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_links">Enlaces rápidos</h4>
+          <a href="#about" data-i18n="nav_about"></a>
+          <a href="#services" data-i18n="nav_services"></a>
+          <a href="#projects" data-i18n="nav_projects"></a>
+          <a href="#request" data-i18n="nav_request"></a>
+        </div>
+        <div>
+          <h4 data-i18n="footer_social">Redes</h4>
+          <div id="footer-social"></div>
+          <a href="admin.html" style="margin-top:10px;font-family:var(--font-mono);font-size:.8rem">⚙ Admin</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Ángel A. Colón Negrón · <span data-i18n="footer_rights"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CHATBOT (IZQUIERDA) ============ -->
+  <button id="chat-toggle" aria-label="Chat">💬</button>
+  <div id="chat-window">
+    <div class="chat-head">
+      <div class="av">🤖</div>
+      <div><b data-i18n="chat_title">Asistente de Ángel</b><small>● online</small></div>
+      <button class="x" id="chat-close">×</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-foot">
+      <input id="chat-input" type="text" data-i18n-ph="chat_ph" placeholder="Escribe tu mensaje..." />
+      <button id="chat-send">➤</button>
+    </div>
+  </div>
+
+  <!-- Contacto rápido (derecha) + volver arriba -->
+  <a id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">🟢</a>
+  <button id="to-top" data-i18n-title="back_top" aria-label="Volver arriba">↑</button>
+
+  <!-- Scripts (orden importante) -->
+  <script>
+    const chatToggle = document.getElementById('chat-toggle');
+    const whatsappFloat = document.getElementById('wa-float');
+
+    if (chatToggle) {
+      chatToggle.textContent = '🤖';
+    }
+
+    if (whatsappFloat) {
+      whatsappFloat.innerHTML = `
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M19.11 17.41c-.28-.14-1.64-.81-1.9-.91-.25-.09-.43-.14-.62.14-.18.28-.71.91-.87 1.1-.16.18-.32.21-.59.07-.28-.14-1.17-.43-2.23-1.37-.82-.73-1.38-1.63-1.54-1.91-.16-.28-.02-.43.12-.57.12-.12.28-.32.41-.48.14-.16.18-.28.28-.46.09-.18.05-.34-.02-.48-.07-.14-.62-1.49-.85-2.04-.22-.53-.45-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.28-.96.94-.96 2.29s.98 2.65 1.12 2.83c.14.18 1.92 2.93 4.66 4.11.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.18-.53-.32Z"></path>
+          <path fill="currentColor" d="M16.01 3.2c-7 0-12.68 5.68-12.68 12.68 0 2.22.58 4.39 1.67 6.3L3.2 28.8l6.78-1.77a12.74 12.74 0 0 0 6.02 1.53h.01c7 0 12.68-5.68 12.68-12.68 0-3.39-1.32-6.57-3.72-8.97A12.6 12.6 0 0 0 16 3.2Zm0 23.22h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.5 10.5 0 0 1-1.61-5.57c0-5.82 4.74-10.56 10.58-10.56 2.82 0 5.47 1.1 7.46 3.1a10.48 10.48 0 0 1 3.09 7.46c0 5.82-4.75 10.56-10.57 10.56Z"></path>
+        </svg>
+      `;
+    }
+  </script>
+  <script src="js/translations.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
